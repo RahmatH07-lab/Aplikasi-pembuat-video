@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "AI-generated 2D/3D video or AutoCAD construction visualization project with editing timeline and cloud render metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title (1-120 chars)."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User text prompt describing the video or building."
+        },
+        "dimensionMode": {
+          "type": "string",
+          "enum": ["MODE_2D", "MODE_3D"],
+          "description": "2D or 3D animation mode."
+        },
+        "visualStyle": {
+          "type": "string",
+          "enum": ["REALISTIC", "ANIME", "PAINTING", "AUTOCAD_CONSTRUCTION"],
+          "description": "Visual style preset."
+        },
+        "renderEngine": {
+          "type": "string",
+          "enum": ["GEMINI_LOCAL_MP4", "THIRD_PARTY_CLOUD_API"],
+          "description": "Rendering pipeline engine."
+        },
+        "renderStatus": {
+          "type": "string",
+          "enum": ["DRAFT", "PLANNING", "RENDERING", "COMPLETED", "FAILED"],
+          "description": "Current render status."
+        },
+        "totalDurationSec": {
+          "type": "number",
+          "description": "Total video duration in seconds (3-120)."
+        },
+        "autoDurationEnabled": {
+          "type": "boolean",
+          "description": "Whether AI auto-duration pacing is enabled."
+        },
+        "autoMusicEnabled": {
+          "type": "boolean",
+          "description": "Whether AI auto-music matching is enabled."
+        },
+        "musicTrackId": {
+          "type": "string",
+          "description": "Selected background music track identifier."
+        },
+        "musicVolume": {
+          "type": "number",
+          "description": "Background music gain (0.0-1.0)."
+        },
+        "transitionStyle": {
+          "type": "string",
+          "enum": ["CROSSFADE", "CAD_BLUEPRINT_WIPE", "PARALLAX_3D", "SLIDE"],
+          "description": "Scene transition style."
+        },
+        "cadOverlayEnabled": {
+          "type": "boolean",
+          "description": "Whether AutoCAD wireframe grid overlay is enabled."
+        },
+        "structuralSummary": {
+          "type": "string",
+          "description": "Optional AI-generated AutoCAD structural engineering summary."
+        },
+        "cloudVideoUrl": {
+          "type": "string",
+          "description": "Optional third-party cloud render output URL."
+        },
+        "thirdPartyJobId": {
+          "type": "string",
+          "description": "Optional third-party cloud rendering job ID."
+        },
+        "localVideoPath": {
+          "type": "string",
+          "description": "Optional local synthesized MP4 file path."
+        },
+        "scenes": {
+          "type": "array",
+          "description": "Ordered storyboard scenes / construction phases (max 12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "dimensionMode",
+        "visualStyle",
+        "renderEngine",
+        "renderStatus",
+        "totalDurationSec",
+        "autoDurationEnabled",
+        "autoMusicEnabled",
+        "musicTrackId",
+        "musicVolume",
+        "transitionStyle",
+        "cadOverlayEnabled",
+        "scenes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/video_projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "User-owned AI video and AutoCAD construction projects synced to cloud."
+    }
+  }
+}

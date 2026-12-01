@@ -1,0 +1,6 @@
+{
+  "name": "CineCAD AI",
+  "description": "AI-powered text-to-video and AutoCAD architectural construction animation studio with 2D/3D styles, automated editing, and cloud rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

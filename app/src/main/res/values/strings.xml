@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">CineCAD AI</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="nav_studio">Studio AI</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_library">Cloud</string>
+</resources>
